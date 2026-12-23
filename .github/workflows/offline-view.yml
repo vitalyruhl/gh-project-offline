@@ -1,0 +1,24 @@
+name: Offline view checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'codex/**']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install . pytest pytest-cov ruff
+      - run: python -m ruff check src/gh_project_offline/view.py tests/test_view.py
+      - run: python -m pytest --cov=gh_project_offline --cov-report=term-missing --cov-fail-under=85
