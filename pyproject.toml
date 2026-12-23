@@ -50,8 +50,10 @@ dev = [
   "twine>=5.0.0",
 ]
 
+# Modified 2026-12-23: add a separate offline view command.
 [project.scripts]
 gh-project-offline = "gh_project_offline.cli:main"
+gh-project-view = "gh_project_offline.view:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
